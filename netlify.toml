@@ -1,0 +1,25 @@
+[build]
+  command = "pip install -r requirements.txt"
+  publish = "static"
+
+[build.environment]
+  PYTHON_VERSION = "3.9"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[plugins]]
+  package = "@netlify/plugin-python"
+
+[functions]
+  directory = "functions"
+  node_bundler = "esbuild"
+
+[functions.my_function]
+  handler = "app:app"
+  runtime = "python3.9"
+  include = ["*.py", "templates/*", "static/*", "results/*"]
+  timeout = 10  # seconds
+  memory = 1024  # MB
